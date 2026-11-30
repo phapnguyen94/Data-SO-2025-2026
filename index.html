@@ -3626,7 +3626,7 @@ function mtData(){
  const D=window.T11_DATA,M=D.mtn;if(!M)return null;
  if(!M._ix){const ix={};M.reps.forEach(r=>ix[r.name]={r,kh:[]});M.kh.forEach(k=>{if(ix[k.r])ix[k.r].kh.push(k)});
   M.kh.forEach(k=>{k._nv=M.days.filter(d=>mtOn(k,d)).length});M._ix=ix;
-  M.asT={};M.reps.forEach(r=>{const m=Math.max(0,...Object.keys(r.day).filter(k=>r.day[k]>0).map(Number));M.asT[r.ss]=Math.max(M.asT[r.ss]||0,m)});M.asOf=Math.max(1,...Object.values(M.asT))}
+  M.asT={};M.reps.forEach(r=>{const m=Math.max(0,...Object.keys(r.day).filter(k=>r.day[k]>0&&M.days.some(d=>+d.dd===+k)).map(Number));M.asT[r.ss]=Math.max(M.asT[r.ss]||0,m)});M.asOf=Math.max(1,...Object.values(M.asT))}
  return M}
 function mtScope(M){const D=window.T11_DATA;return M.reps.filter(r=>(!D.fxScope||r.ss===D.fxScope)&&(MT.ss==='all'||r.ss===MT.ss)&&(!MT.rep||r.name===MT.rep))}
 function mtStat(M,r,d){ // thống kê 1 ĐDKD, 1 ngày
